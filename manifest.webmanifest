@@ -1,0 +1,17 @@
+{
+  "name": "Edit Syahmi Video",
+  "short_name": "Edit Syahmi",
+  "description": "Editor video percuma dalam pelayar. Simpan MP4 tanpa tera air.",
+  "lang": "ms",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#2c0a14",
+  "theme_color": "#ffffff",
+  "categories": ["photo", "video", "entertainment"],
+  "icons": [
+    { "src": "ikon/ikon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ikon/ikon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "ikon/ikon-penuh-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Edit Syahmi Video</title>
+<meta name="description" content="Editor video dalam pelayar. Perlu log masuk.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#7a1730">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon/ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikon/ikon-180.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#7a1730;color:#fff;font:500 16px/1.45 "Plus Jakarta Sans",system-ui,sans-serif;display:grid;grid-template-rows:minmax(150px,1fr) auto;overflow-x:clip}
+#atas{display:grid;place-items:center;align-content:center;gap:14px;padding:max(20px,env(safe-area-inset-top)) 20px 18px;text-align:center}
+#atas svg{height:min(26vh,210px);width:auto;overflow:visible}
+#a,#b{transition:transform .45s cubic-bezier(.5,0,.2,1)}
+.buka #a{transform:translate(-26px,-22px) rotate(-9deg)}.buka #b{transform:translate(22px,18px) rotate(8deg)}
+h1{margin:0;font:400 36px/1.02 "Lilita One","Plus Jakarta Sans",sans-serif;text-wrap:balance}
+form{background:#fff;color:#3b0d19;padding:24px max(20px,env(safe-area-inset-right)) max(26px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));display:grid;gap:6px}
+form>*{width:100%;max-width:420px;margin-inline:auto}
+label{font-weight:700;font-size:15px}
+input:not([type=checkbox]){font:inherit;color:inherit;width:100%;min-height:50px;border:2px solid #f0c3cd;border-radius:12px;padding:0 14px;background:#fff;margin-bottom:8px}
+input:focus{outline:0;border-color:#7a1730}
+.kt{position:relative}.kt input{padding-right:86px}
+.kt button{position:absolute;right:4px;top:4px;height:42px;padding:0 14px;border:0;border-radius:9px;background:#fce4e9;color:#7a1730;font:700 15px "Plus Jakarta Sans",sans-serif}
+.ig{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500}
+.ig input{width:22px;height:22px;accent-color:#7a1730;margin:0;flex:none}
+#masuk{border:0;border-radius:14px;min-height:54px;background:#ffc933;color:#3b0d19;font:800 18px "Plus Jakarta Sans",sans-serif}
+#masuk:disabled{opacity:.6}
+button{cursor:pointer}:focus-visible{outline:3px solid #7a1730;outline-offset:2px}
+#ralat{margin:4px auto 0;min-height:24px;color:#b3141f;font-weight:700;font-size:15px}
+@media(min-width:760px){body{grid-template:1fr/1fr 1fr}form{align-content:center;padding-inline:40px}#atas svg{height:min(40vh,320px)}h1{font-size:52px}}
+@media(prefers-reduced-motion:reduce){#a,#b{transition:none}}
+</style>
+</head>
+<body>
+<div id="atas">
+  <svg viewBox="0 0 230 330" aria-hidden="true"><g transform="rotate(-7 115 165)"><g id="b" style="transform-origin:115px 230px"><rect x="91" y="238" width="48" height="90" rx="24" fill="#b7834a"/><rect x="91" y="238" width="29" height="90" rx="14" fill="#e0b27a"/><path d="M12 168 218 88v138a22 22 0 0 1-22 22H34a22 22 0 0 1-22-22Z" fill="#ffc933"/><path d="M12 168l37-14v94H34a22 22 0 0 1-22-22Z" fill="#ffe28f"/></g><g id="a" style="transform-origin:115px 70px"><path d="M34 0h162a22 22 0 0 1 22 22v50L12 152V22A22 22 0 0 1 34 0Z" fill="#ff9db2"/><path d="M34 0h15v138l-37 14V22A22 22 0 0 1 34 0Z" fill="#ffc2cf"/></g></g></svg>
+  <h1>Edit Syahmi Video</h1>
+</div>
+<form id="borang">
+  <label for="nama">Nama admin</label>
+  <input id="nama" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" required>
+  <label for="kata">Kata laluan</label>
+  <div class="kt"><input id="kata" name="password" type="password" autocomplete="current-password" enterkeyhint="go" required><button type="button" id="lihat" aria-pressed="false" aria-controls="kata">Lihat</button></div>
+  <label class="ig"><input type="checkbox" id="ingat">Ingat saya di peranti ini</label>
+  <button id="masuk">Masuk</button>
+  <p id="ralat" role="alert"></p>
+</form>
+<script>
+// Editor disimpan sebagai fail tersulit (AES-256-GCM). Kunci dibuat daripada nama dan
+// kata laluan dengan PBKDF2, jadi tiada kata laluan dalam kod ini.
+{
+const $=i=>document.getElementById(i),teks=new TextEncoder(),PUSING=600000;
+const kemas=n=>n.normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ').replace(/^admin /,'');
+const kunci=async(nama,kata,garam)=>crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:garam,iterations:PUSING},await crypto.subtle.importKey('raw',teks.encode(kemas(nama)+'\n'+kata),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+const nyahkunci=async(k,b)=>new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},k,b.slice(28)));
+// kunci peranti (tidak boleh disalin keluar) hanya disimpan jika "Ingat saya" ditanda
+const db=(mod,f)=>new Promise((ya,tak)=>{const r=indexedDB.open('masuk',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onerror=()=>tak(r.error);r.onsuccess=()=>{const t=r.result.transaction('k',mod),q=f(t.objectStore('k'));t.oncomplete=()=>{r.result.close();ya(q.result)};t.onerror=()=>tak(t.error)}});
+let sulit;const ambil=()=>sulit??=fetch('editor.enc',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('fail');return r.arrayBuffer()}).catch(e=>{sulit=null;throw e});
+
+function mula(html){
+  window.akaunEditor={
+    async keluar(){await db('readwrite',s=>s.delete('kunci')).catch(()=>{});location.reload()},
+    async failBaharu(nama,kata){const g=crypto.getRandomValues(new Uint8Array(16)),v=crypto.getRandomValues(new Uint8Array(12)),k=await kunci(nama,kata,g);return new Blob([g,v,await crypto.subtle.encrypt({name:'AES-GCM',iv:v},k,teks.encode(html))],{type:'application/octet-stream'})}};
+  document.open();document.write(html);document.close();
+}
+$('lihat').onclick=()=>{const k=$('kata'),s=k.type==='password';k.type=s?'text':'password';$('lihat').textContent=s?'Sorok':'Lihat';$('lihat').setAttribute('aria-pressed',s)};
+$('borang').onsubmit=async e=>{e.preventDefault();const b=$('masuk');b.disabled=true;b.textContent='Membuka…';$('ralat').textContent='';
+  try{const d=await ambil();let k,html;try{k=await kunci($('nama').value,$('kata').value,d.slice(0,16));html=await nyahkunci(k,d)}catch{throw Error('salah')}
+    if($('ingat').checked)await db('readwrite',s=>s.put(k,'kunci')).catch(()=>{});
+    document.body.classList.add('buka');await new Promise(r=>setTimeout(r,matchMedia('(prefers-reduced-motion:reduce)').matches?0:430));mula(html)}
+  catch(x){$('ralat').textContent=x.message==='salah'?'Nama atau kata laluan salah.':'Editor tidak dapat dimuat. Semak internet dan cuba semula.';b.disabled=false;b.textContent='Masuk';if(x.message==='salah')$('kata').select()}};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.pasangAplikasi=e});
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if(!window.crypto?.subtle){$('ralat').textContent='Buka laman ini melalui alamat https.';$('masuk').disabled=true}
+else(async()=>{try{const k=await db('readonly',s=>s.get('kunci'));if(!k)return;const d=await ambil();let h;try{h=await nyahkunci(k,d)}catch{await db('readwrite',s=>s.delete('kunci'));return}mula(h)}catch{}})();
+}
+</script>
+</body>
+</html>
