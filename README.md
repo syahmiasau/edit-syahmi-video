@@ -11,6 +11,8 @@ Editor video yang berjalan terus dalam pelayar telefon atau komputer. Perlu log 
 - Sari kata daripada skrip yang ditampal atau fail SRT, termasuk gaya karaoke
 - 13 filter, pelarasan warna dan 10 peralihan
 - Video atau gambar tindih, bucu bulat, legap dan skrin hijau
+- Buang latar video dan gantikan dengan video, gambar, kabur atau warna
+- Tukar suara: masukkan suara lain untuk skrip yang sama, atau ubah nada suara asal
 - 6 lagu dan 8 kesan bunyi yang dihasilkan oleh kod dalam laman ini
 - Butang Auto untuk siapkan gaya sekali tekan
 - Simpan MP4 480p, 720p atau 1080p pada 24, 30 atau 60 bingkai sesaat
@@ -50,11 +52,14 @@ Kod sumber editor yang boleh dibaca tidak disertakan kerana ia dikunci.
 | `editor.enc` | Editor yang dikunci |
 | `mediabunny.min.js` | Baca dan tulis fail video |
 | `mediabunny-aac-encoder.min.js` | Pengekod audio untuk pelayar yang tiada AAC |
+| `latar/` | Enjin mencari orang untuk Buang latar |
 | `manifest.webmanifest`, `ikon/` | Supaya boleh dipasang di skrin utama |
 | `sw.js` | Supaya boleh dibuka tanpa internet |
 
 ## Pustaka pihak ketiga
 
 [Mediabunny](https://github.com/Vanilagy/mediabunny) dan `@mediabunny/aac-encoder` versi 1.66.5, di bawah lesen MPL-2.0. Salinan lesen ada dalam folder `lesen/`.
+
+[MediaPipe Selfie Segmentation](https://www.npmjs.com/package/@mediapipe/selfie_segmentation) versi 0.1.1675465747, di bawah lesen Apache-2.0.
 
 Projek ini bebas dan tidak berkaitan dengan mana-mana aplikasi video lain.

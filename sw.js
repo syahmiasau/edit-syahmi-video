@@ -1,6 +1,6 @@
 // Simpan salinan laman supaya editor boleh dibuka tanpa internet.
 // Halaman dan fail editor sentiasa cuba versi terbaru dahulu, salinan digunakan hanya bila tiada sambungan.
-const NAMA = 'edit-syahmi-video-v2';
+const NAMA = 'edit-syahmi-video-v3';
 const ASAS = ['./', 'index.html', 'editor.enc', 'mediabunny.min.js', 'mediabunny-aac-encoder.min.js', 'manifest.webmanifest', 'ikon/ikon.svg', 'ikon/ikon-192.png'];
 
 self.addEventListener('install', e => {
